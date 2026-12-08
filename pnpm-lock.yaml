@@ -8,7 +8,7 @@ importers:
 
   .:
     devDependencies:
-      '@open-embed-ui/db':
+      '@openembedui/db':
         specifier: workspace:*
         version: link:packages/db
       tsx:
@@ -20,16 +20,16 @@ importers:
 
   apps/dashboard:
     dependencies:
-      '@open-embed-ui/db':
+      '@openembedui/db':
         specifier: workspace:*
         version: link:../../packages/db
-      '@open-embed-ui/types':
+      '@openembedui/types':
         specifier: workspace:*
         version: link:../../packages/types
-      '@open-embed-ui/ui':
+      '@openembedui/ui':
         specifier: workspace:*
         version: link:../../packages/ui
-      '@open-embed-ui/widget-components':
+      '@openembedui/widget-components':
         specifier: workspace:*
         version: link:../../packages/widget-components
       better-auth:
@@ -120,7 +120,7 @@ importers:
 
   apps/embed-api:
     dependencies:
-      '@open-embed-ui/db':
+      '@openembedui/db':
         specifier: workspace:*
         version: link:../../packages/db
       hono:
@@ -130,7 +130,7 @@ importers:
       '@cloudflare/workers-types':
         specifier: ^4.20251101.0
         version: 4.20260417.1
-      '@open-embed-ui/widget':
+      '@openembedui/widget':
         specifier: workspace:*
         version: link:../../packages/widget
       typescript:
@@ -170,7 +170,7 @@ importers:
       '@libsql/client':
         specifier: 0.17.2
         version: 0.17.2
-      '@open-embed-ui/types':
+      '@openembedui/types':
         specifier: workspace:*
         version: link:../types
       drizzle-orm:
@@ -236,10 +236,10 @@ importers:
 
   packages/widget:
     dependencies:
-      '@open-embed-ui/types':
+      '@openembedui/types':
         specifier: workspace:*
         version: link:../types
-      '@open-embed-ui/widget-components':
+      '@openembedui/widget-components':
         specifier: workspace:*
         version: link:../widget-components
       preact:
@@ -267,7 +267,7 @@ importers:
 
   packages/widget-components:
     dependencies:
-      '@open-embed-ui/types':
+      '@openembedui/types':
         specifier: workspace:*
         version: link:../types
       react:

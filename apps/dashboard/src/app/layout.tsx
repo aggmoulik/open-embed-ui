@@ -28,7 +28,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: 'Open Embed UI',
+  title: 'openembedui',
   description: 'Showcase your open-source contributions with embeddable widgets',
 };
 

@@ -27,9 +27,9 @@ const BUDGETS = {
   // migration) to accommodate Stage 2's ~2.5 KB preact/compat shim.
   // Raised 22→25 KB on 2026-05-20 (Stage 2 Task 11) — HighlightLayout's
   // useState plumbing + the shared PRCard's expanded helpers (safeHref/etc
-  // from @open-embed-ui/types) added ~2 KB. Per-layout bundles all sit
-  // comfortably under 22 KB; this ceiling only covers users who bundle all
-  // 12 layouts at once via the script-tag path.
+  // from @openembedui/types) added ~2 KB. Per-layout bundles all sit
+  // comfortably under 22 KB; this ceiling only covers users who bundle every
+  // layout at once via the script-tag path.
   'widget.js': 25 * 1024,
   // ESM core entry (consumed by per-layout per-bundle splits).
   'index.mjs': 11 * 1024,
@@ -40,9 +40,8 @@ const BUDGETS = {
   // background/foreground/muted/border/brand/violet/danger CSS vars to
   // resolve; the chunk grew ~500 B.
   coreChunk: 14 * 1024,
-  // Per-layout chunks. Most are < 1.5 KB; TerminalLayout acts as the
-  // shared chunk for the receipt-family group after Rollup dedup, so
-  // the ceiling is 3 KB to accommodate it.
+  // Per-layout chunks. Most stay small; this ceiling leaves room for a
+  // layout that pulls in shared helpers via the shared chunk.
   layoutChunk: 3 * 1024,
   // IIFE per-layout bundles (Task 5). Slim path for static-export users
   // who know their layout at build time. Each ships only the named layout

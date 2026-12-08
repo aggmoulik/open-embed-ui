@@ -5,14 +5,14 @@ import { ContributionRow } from '@/components/contribution-row';
 import { ContributionEditDialog } from '@/components/contribution-edit-dialog';
 import { ContributionsPagination } from '@/components/contributions-pagination';
 import { PageHeader } from '@/components/page-header';
-import { Skeleton } from '@open-embed-ui/ui/components/skeleton';
+import { Skeleton } from '@openembedui/ui/components/skeleton';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@open-embed-ui/ui/components/select';
+} from '@openembedui/ui/components/select';
 import { GitPullRequest, RefreshCw, Loader2 } from 'lucide-react';
 import { useContributions, useSyncContributions } from '@/hooks';
 import { toast } from 'sonner';
@@ -109,7 +109,7 @@ export default function ContributionsPage() {
 
       {error && (
         <div className="border-destructive/50 bg-destructive/10 text-destructive mb-4 rounded-md border p-3 font-mono text-[12px]">
-          <span className="font-semibold">// error: </span>
+          <span className="font-semibold">{'// error: '}</span>
           {error}
         </div>
       )}

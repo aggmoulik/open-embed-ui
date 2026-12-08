@@ -3,6 +3,6 @@
  * users who pick a layout at build time.
  */
 import { bootWithLayout } from '../boot';
-import { MarqueeLayout } from '@open-embed-ui/widget-components';
+import { MarqueeLayout } from '@openembedui/widget-components';
 
 bootWithLayout('marquee', MarqueeLayout);

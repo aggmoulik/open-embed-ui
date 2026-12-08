@@ -19,13 +19,13 @@ export type LayoutResolver = (
 
 export const layoutResolver: LayoutResolver = async (layout) => {
   const importMap: Record<WidgetLayout, () => Promise<{ [key: string]: ComponentType<LayoutProps> }>> = {
-    grid: () => import('@open-embed-ui/widget-components').then((m) => ({ GridLayout: m.GridLayout })),
-    list: () => import('@open-embed-ui/widget-components').then((m) => ({ ListLayout: m.ListLayout })),
-    timeline: () => import('@open-embed-ui/widget-components').then((m) => ({ TimelineLayout: m.TimelineLayout })),
-    'single-card': () => import('@open-embed-ui/widget-components').then((m) => ({ SingleCardLayout: m.SingleCardLayout })),
-    marquee: () => import('@open-embed-ui/widget-components').then((m) => ({ MarqueeLayout: m.MarqueeLayout })),
-    masonry: () => import('@open-embed-ui/widget-components').then((m) => ({ MasonryLayout: m.MasonryLayout })),
-    highlight: () => import('@open-embed-ui/widget-components').then((m) => ({ HighlightLayout: m.HighlightLayout })),
+    grid: () => import('@openembedui/widget-components').then((m) => ({ GridLayout: m.GridLayout })),
+    list: () => import('@openembedui/widget-components').then((m) => ({ ListLayout: m.ListLayout })),
+    timeline: () => import('@openembedui/widget-components').then((m) => ({ TimelineLayout: m.TimelineLayout })),
+    'single-card': () => import('@openembedui/widget-components').then((m) => ({ SingleCardLayout: m.SingleCardLayout })),
+    marquee: () => import('@openembedui/widget-components').then((m) => ({ MarqueeLayout: m.MarqueeLayout })),
+    masonry: () => import('@openembedui/widget-components').then((m) => ({ MasonryLayout: m.MasonryLayout })),
+    highlight: () => import('@openembedui/widget-components').then((m) => ({ HighlightLayout: m.HighlightLayout })),
   };
 
   const exportNames: Record<WidgetLayout, string> = {

@@ -21,7 +21,7 @@ export function LandingNav({ isAuthenticated = false }: LandingNavProps) {
           >
             ⌥
           </span>
-          <span>openembed/ui</span>
+          <span>openembedui</span>
           <span className="text-muted-foreground/80 hidden font-normal sm:inline">
             {VERSION_LABEL}
           </span>

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { cn } from '@open-embed-ui/ui/lib/utils';
+import { cn } from '@openembedui/ui/lib/utils';
 import { LayoutDashboard, GitPullRequest, Box, Settings, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 
@@ -59,7 +59,7 @@ export function Sidebar() {
             >
               ⌥
             </span>
-            <span>openembed/ui</span>
+            <span>openembedui</span>
           </Link>
         </div>
 
@@ -106,7 +106,7 @@ export function Sidebar() {
           <div className="flex items-center justify-between">
             <span>{VERSION_LABEL}</span>
             <a
-              href="https://github.com/aggmoulik/github-embed-ui"
+              href="https://github.com/aggmoulik/openembedui"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-foreground transition-colors"

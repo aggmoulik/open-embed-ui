@@ -1,10 +1,10 @@
-import { isValidOklch } from '@open-embed-ui/types';
-import type { WidgetConfig } from '@open-embed-ui/types';
+import { isValidOklch } from '@openembedui/types';
+import type { WidgetConfig } from '@openembedui/types';
 
-const STYLE_ATTR = 'data-geu-theme';
+const STYLE_ATTR = 'data-oe-theme';
 
 /**
- * Inject a `<style data-geu-theme>` block into the widget's Shadow DOM that
+ * Inject a `<style data-oe-theme>` block into the widget's Shadow DOM that
  * declares the per-widget theme tokens. Appended AFTER the bundled
  * `widget.css` so equal-specificity rules win the cascade.
  *
@@ -36,8 +36,8 @@ export function applyThemeTokens(root: ShadowRoot, config: WidgetConfig) {
   }
 
   const parts: string[] = [];
-  if (lightDecls) parts.push(`.geu-widget{${lightDecls}}`);
-  if (darkDecls) parts.push(`.geu-widget.dark{${darkDecls}}`);
+  if (lightDecls) parts.push(`.oe-widget{${lightDecls}}`);
+  if (darkDecls) parts.push(`.oe-widget.dark{${darkDecls}}`);
   const css = parts.join('');
 
   let style = root.querySelector(`style[${STYLE_ATTR}]`) as HTMLStyleElement | null;

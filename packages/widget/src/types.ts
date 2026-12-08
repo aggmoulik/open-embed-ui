@@ -1,8 +1,8 @@
-export type { WidgetLayout, WidgetConfig } from '@open-embed-ui/types';
-export type { BaseContribution } from '@open-embed-ui/types';
+export type { WidgetLayout, WidgetConfig } from '@openembedui/types';
+export type { BaseContribution } from '@openembedui/types';
 
-import type { WidgetConfig } from '@open-embed-ui/types';
-import type { BaseContribution } from '@open-embed-ui/types';
+import type { WidgetConfig } from '@openembedui/types';
+import type { BaseContribution } from '@openembedui/types';
 
 export interface WidgetOptions {
   /**

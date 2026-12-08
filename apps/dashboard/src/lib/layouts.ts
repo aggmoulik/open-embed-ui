@@ -29,7 +29,7 @@ export interface LayoutMeta {
  * `/dashboard/widgets/page.tsx` (icon-only list view) and
  * `/dashboard/widgets/[id]/page.tsx` (full picker with labels + featured
  * gating). Keep this list in lockstep with `WidgetLayout` in
- * `@open-embed-ui/types` — TypeScript enforces it via the `value` type.
+ * `@openembedui/types` — TypeScript enforces it via the `value` type.
  */
 export const LAYOUTS: readonly LayoutMeta[] = [
   { value: 'grid', label: 'Grid', icon: LayoutGrid, featured: true },

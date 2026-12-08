@@ -42,7 +42,7 @@ export function Hero({ isAuthenticated = false }: HeroProps) {
                 &lt;script&gt;
               </code>{' '}
               tag. Seven layouts. Fully themeable. Zero iframes, zero API keys, zero maintenance.
-              Drop it on your blog, portfolio, or README and get a live widget of your merged
+              Drop it on your blog, portfolio, or docs site and get a live widget of your merged
               contributions — styled to match your brand.
             </p>
 
@@ -80,7 +80,7 @@ export function Hero({ isAuthenticated = false }: HeroProps) {
 
             <div className="border-border text-muted-foreground mt-9 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-dashed pt-5 font-mono text-[11px]">
               <span>
-                <span className="text-foreground font-semibold">19 KB</span> gzipped
+                <span className="text-foreground font-semibold">18 KB</span> gzipped
               </span>
               <span>·</span>
               <span>Shadow-DOM isolated</span>

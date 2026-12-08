@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
-import { Skeleton } from '@open-embed-ui/ui/components/skeleton';
-import { ConfirmDialog } from '@open-embed-ui/ui/components/confirm-dialog';
+import { Skeleton } from '@openembedui/ui/components/skeleton';
+import { ConfirmDialog } from '@openembedui/ui/components/confirm-dialog';
 import { Loader2 } from 'lucide-react';
 import { useProfile } from '@/hooks';
 import { deleteAccount } from '@/lib/api-client';
@@ -165,7 +165,7 @@ export default function SettingsPage() {
         <section className="border-destructive/40 bg-destructive/5 overflow-hidden rounded-xl border">
           <div className="border-destructive/30 flex items-center justify-between border-b border-dashed px-4 py-2">
             <span className="text-destructive font-mono text-[10px] uppercase tracking-[0.08em]">
-              // danger zone
+              {'// danger zone'}
             </span>
             <span className="text-destructive/80 font-mono text-[10px] uppercase tracking-[0.08em]">
               irreversible

@@ -23,7 +23,7 @@ export function createShadowDOM(host: HTMLElement) {
   shadowRoot.appendChild(style);
 
   const container = document.createElement('div');
-  container.id = 'geu-root';
+  container.id = 'oe-root';
   shadowRoot.appendChild(container);
 
   return { shadowRoot, container };
@@ -37,7 +37,7 @@ export function renderWidget(
   legacyFallback?: Record<string, WidgetLayout>,
 ) {
   const wrapper = document.createElement('div');
-  wrapper.className = 'geu-widget';
+  wrapper.className = 'oe-widget';
   container.appendChild(wrapper);
 
   const applyTheme = () => {
@@ -60,7 +60,7 @@ export function renderWidget(
   }
 
   window.addEventListener('message', (e) => {
-    if (e.data?.type === 'geu-theme') {
+    if (e.data?.type === 'oe-theme') {
       if (e.data.theme === 'dark') wrapper.classList.add('dark');
       else if (e.data.theme === 'light') wrapper.classList.remove('dark');
       else applyTheme();
@@ -70,7 +70,7 @@ export function renderWidget(
 
 export function findOurScript(): HTMLScriptElement | null {
   const scripts = document.querySelectorAll<HTMLScriptElement>(
-    'script[data-widget-id]:not([data-geu-init]), script[data-src]:not([data-geu-init])',
+    'script[data-widget-id]:not([data-oe-init]), script[data-src]:not([data-oe-init])',
   );
   return scripts[scripts.length - 1] ?? null;
 }
@@ -97,15 +97,15 @@ export function readScriptTagAndPrepareHost(srcRegex: RegExp): {
 } | null {
   const candidate = (document.currentScript as HTMLScriptElement | null) ?? findOurScript();
   if (!candidate) return null;
-  if (candidate.dataset.geuInit === '1') return null;
-  candidate.dataset.geuInit = '1';
+  if (candidate.dataset.oeInit === '1') return null;
+  candidate.dataset.oeInit = '1';
 
   const widgetId = candidate.getAttribute('data-widget-id');
   const dataSrc = candidate.getAttribute('data-src');
   const mountSelector = candidate.getAttribute('data-mount');
 
   if (!widgetId && !dataSrc) {
-    console.error('[Open Embed UI] <script> tag must have either data-widget-id or data-src.');
+    console.error('[openembedui] <script> tag must have either data-widget-id or data-src.');
     return null;
   }
 
@@ -121,14 +121,14 @@ export function readScriptTagAndPrepareHost(srcRegex: RegExp): {
   if (mountSelector) {
     host = document.querySelector(mountSelector);
     if (!host) {
-      console.error(`[Open Embed UI] data-mount target not found: ${mountSelector}`);
+      console.error(`[openembedui] data-mount target not found: ${mountSelector}`);
       return null;
     }
     // Don't double-mount into the same target
     if (host.shadowRoot) return null;
   } else {
     host = document.createElement('div');
-    host.setAttribute('data-geu-widget', widgetId ?? 'static');
+    host.setAttribute('data-oe-widget', widgetId ?? 'static');
     candidate.parentElement?.insertBefore(host, candidate);
   }
 

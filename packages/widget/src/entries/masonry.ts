@@ -3,6 +3,6 @@
  * users who pick a layout at build time.
  */
 import { bootWithLayout } from '../boot';
-import { MasonryLayout } from '@open-embed-ui/widget-components';
+import { MasonryLayout } from '@openembedui/widget-components';
 
 bootWithLayout('masonry', MasonryLayout);

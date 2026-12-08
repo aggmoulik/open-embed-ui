@@ -10,8 +10,8 @@
  */
 
 import { and, desc, eq, isNull } from 'drizzle-orm';
-import { PRESETS } from '@open-embed-ui/types';
-import type { WidgetConfig } from '@open-embed-ui/types';
+import { PRESETS } from '@openembedui/types';
+import type { WidgetConfig } from '@openembedui/types';
 import { db } from '../index';
 import { contributions, widgets } from '../schema';
 

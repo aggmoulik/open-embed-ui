@@ -4,13 +4,13 @@ export {
   parseOrigin,
   matchesAllowlist,
   isValidOriginEntry,
-} from '@open-embed-ui/db';
+} from '@openembedui/db';
 export type {
   EmbedPayload,
   EmbedPayloadResult,
   SerializedContribution,
   ParsedOrigin,
-} from '@open-embed-ui/db';
+} from '@openembedui/db';
 export {
   users,
   sessions,
@@ -20,5 +20,5 @@ export {
   contributions,
   embeds,
   accountDeletions,
-} from '@open-embed-ui/db/schema';
-export * as schema from '@open-embed-ui/db/schema';
+} from '@openembedui/db/schema';
+export * as schema from '@openembedui/db/schema';

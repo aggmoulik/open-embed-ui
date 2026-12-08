@@ -5,7 +5,7 @@ import {
   getLabelColor,
   safeHref,
   safeImgSrc,
-} from '@open-embed-ui/types';
+} from '@openembedui/types';
 import { BookOpen, GitPullRequest } from '../icons';
 
 interface TimelineLayoutProps {

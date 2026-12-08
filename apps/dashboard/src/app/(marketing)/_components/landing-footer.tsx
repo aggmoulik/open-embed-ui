@@ -35,7 +35,7 @@ export function LandingFooter() {
               >
                 ⌥
               </span>
-              <span>openembed/ui</span>
+              <span>openembedui</span>
             </div>
             <p className="text-muted-foreground m-0 max-w-[320px] text-[14px]">
               Embeddable widgets for your open-source contributions. An open-beta product by{' '}
@@ -57,7 +57,7 @@ export function LandingFooter() {
 
         <div className="border-border text-muted-foreground mt-14 flex flex-wrap items-center justify-between gap-3 border-t pt-6 font-mono text-[11px]">
           <span>
-            © {new Date().getFullYear()} Open Embed UI · a project by{' '}
+            © {new Date().getFullYear()} openembedui · a project by{' '}
             <a
               href="https://github.com/aggmoulik"
               target="_blank"

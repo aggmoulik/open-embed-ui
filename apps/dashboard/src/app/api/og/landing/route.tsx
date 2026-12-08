@@ -96,7 +96,7 @@ export async function GET() {
                   fontFamily: 'monospace',
                 }}
               >
-                open embed ui
+                openembedui
               </span>
             </div>
 

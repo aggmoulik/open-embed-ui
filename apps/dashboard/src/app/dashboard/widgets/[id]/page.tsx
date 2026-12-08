@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { Skeleton } from '@open-embed-ui/ui/components/skeleton';
+import { Skeleton } from '@openembedui/ui/components/skeleton';
 import { ArrowLeft, Save, Loader2, Check, Code, Eye } from 'lucide-react';
 import { useWidget, useContributions, useIsAdmin } from '@/hooks';
 import { createWidget } from '@/lib/api-client';
@@ -14,7 +14,7 @@ import { LAYOUTS } from '@/lib/layouts';
 import { Section, Field, TextInput } from '@/components/section';
 import { WidgetRenderer } from '@/components/widget-preview/widget-renderer';
 import { ThemeSection } from '@/components/theme/theme-section';
-import { PRESETS } from '@open-embed-ui/widget-components';
+import { PRESETS } from '@openembedui/widget-components';
 import type { Contribution, WidgetConfig } from '@/types';
 
 export default function WidgetBuilderPage() {
@@ -329,7 +329,7 @@ export default function WidgetBuilderPage() {
             />
             {hasOriginErrors ? (
               <p className="text-destructive mt-2 font-mono text-[11px]">
-                <span className="font-semibold">// invalid: </span>
+                <span className="font-semibold">{'// invalid: '}</span>
                 {invalidOrigins.slice(0, 3).join(', ')}
                 {invalidOrigins.length > 3 ? ` +${invalidOrigins.length - 3}` : ''}
               </p>
@@ -340,7 +340,7 @@ export default function WidgetBuilderPage() {
               </p>
             ) : (
               <p className="text-destructive mt-2 font-mono text-[11px]">
-                <span className="font-semibold">// required </span>— add at least one origin
+                <span className="font-semibold">{'// required '}</span>— add at least one origin
               </p>
             )}
           </Section>

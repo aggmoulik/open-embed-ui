@@ -3,11 +3,11 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
-import { Skeleton } from '@open-embed-ui/ui/components/skeleton';
+import { Skeleton } from '@openembedui/ui/components/skeleton';
 import { Box, Plus, Pencil, Trash2, Code, Eye, LayoutGrid } from 'lucide-react';
 import { useWidgets } from '@/hooks';
 import { deleteWidget } from '@/lib/api-client';
-import { ConfirmDialog } from '@open-embed-ui/ui/components/confirm-dialog';
+import { ConfirmDialog } from '@openembedui/ui/components/confirm-dialog';
 import { EmbedCodeModal } from '@/components/embed-code-modal';
 import { PreviewModal } from '@/components/preview-modal';
 import { useState } from 'react';
@@ -56,7 +56,7 @@ export default function WidgetsPage() {
 
       {error && (
         <div className="border-destructive/50 bg-destructive/10 text-destructive mb-4 rounded-md border p-3 font-mono text-[12px]">
-          <span className="font-semibold">// error: </span>
+          <span className="font-semibold">{'// error: '}</span>
           {error}
         </div>
       )}

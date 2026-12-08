@@ -9,7 +9,7 @@
  * Constraints: no React-only deps (lucide-react, radix-ui, shadcn primitives,
  * next/* imports). Inline SVG icons live in ./icons.tsx.
  *
- * See docs/superpowers/specs/2026-05-19-shared-widget-components-design.md
+ * See docs/layouts.md for the layout contract and contribution guide.
  */
 
 export * from './icons';

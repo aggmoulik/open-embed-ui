@@ -1,7 +1,7 @@
 import { BookOpen, GitPullRequest } from './icons';
-import { getBlogTarget, getDisplayLabels, getLabelColor } from '@open-embed-ui/types';
-import type { BaseContribution as Contribution } from '@open-embed-ui/types';
-import { safeHref, safeImgSrc } from '@open-embed-ui/types';
+import { getBlogTarget, getDisplayLabels, getLabelColor } from '@openembedui/types';
+import type { BaseContribution as Contribution } from '@openembedui/types';
+import { safeHref, safeImgSrc } from '@openembedui/types';
 
 interface PRCardProps {
   contribution: Contribution;
@@ -31,8 +31,8 @@ export function PRCard({
   const c = contribution;
   const displayTitle = c.titleOverride || titleOverride || c.title;
   const avatarUrl = `https://github.com/${c.repoOwner}.png?size=32`;
-  // Card-family layouts only show user-set labels. Receipt/CLI families lean on
-  // auto-detection as part of their aesthetic; cards stay cleaner.
+  // Only user-set labels are shown here; auto-detection from the title is a
+  // convenience for users who did not choose labels explicitly.
   const labels =
     showLabels && c.labels && c.labels.length > 0 ? getDisplayLabels(displayTitle, c.labels) : [];
   const blog = getBlogTarget(c);

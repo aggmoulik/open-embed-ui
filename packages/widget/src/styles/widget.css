@@ -6,10 +6,10 @@
 @import "tailwindcss/utilities";
 
 /* Manual reset — replaces Preflight inside Shadow DOM */
-.geu-widget,
-.geu-widget *,
-.geu-widget *::before,
-.geu-widget *::after {
+.oe-widget,
+.oe-widget *,
+.oe-widget *::before,
+.oe-widget *::after {
   box-sizing: border-box;
 }
 
@@ -29,13 +29,13 @@
    as invisible borders, missing shadows, and broken transform composition.
 
    Solution: replicate Tailwind's full fallback declaration list here,
-   ungated, scoped to .geu-widget descendants. Values mirror the @supports
+   ungated, scoped to .oe-widget descendants. Values mirror the @supports
    block emitted by tailwindcss@4.2.2 — re-extract on Tailwind upgrades. */
-.geu-widget,
-.geu-widget *,
-.geu-widget *::before,
-.geu-widget *::after,
-.geu-widget ::backdrop {
+.oe-widget,
+.oe-widget *,
+.oe-widget *::before,
+.oe-widget *::after,
+.oe-widget ::backdrop {
   --tw-space-y-reverse: 0;
   --tw-border-style: solid;
   --tw-leading: initial;
@@ -72,16 +72,16 @@
   --tw-translate-y: 0;
   --tw-translate-z: 0;
 }
-.geu-widget a {
+.oe-widget a {
   color: inherit;
   text-decoration: none;
 }
-.geu-widget img,
-.geu-widget svg {
+.oe-widget img,
+.oe-widget svg {
   display: block;
   max-width: 100%;
 }
-.geu-widget button {
+.oe-widget button {
   background: transparent;
   border: 0;
   padding: 0;
@@ -102,7 +102,7 @@
 /* Class-based dark mode. The widget root element receives a `.dark` class.
    Variant matches both the .dark element itself AND its descendants, so
    utilities like `dark:bg-foreground` on the widget root activate. */
-@custom-variant dark (&:is(.geu-widget.dark, .geu-widget.dark *));
+@custom-variant dark (&:is(.oe-widget.dark, .oe-widget.dark *));
 
 /* Design tokens. Two things going on here:
 
@@ -110,10 +110,10 @@
       classes (bg-muted, text-foreground, border-border, text-violet, etc).
       Tailwind emits these at `:root` by default — fine for normal pages.
 
-   2. `.geu-widget` block REDEFINES the same --color-* tokens directly.
+   2. `.oe-widget` block REDEFINES the same --color-* tokens directly.
       Why: the widget runs inside a Shadow DOM, and `:root` does NOT match
       anything inside a shadow tree. Tailwind's :root vars are invisible
-      inside the widget. We re-emit them on .geu-widget (which IS a real
+      inside the widget. We re-emit them on .oe-widget (which IS a real
       ancestor of every rendered element) so the utilities actually resolve.
 
    Values mirror packages/ui/src/styles/globals.css so the widget renders
@@ -129,7 +129,7 @@
     "Courier New", monospace;
 
   /* Color tokens — register so Tailwind generates the utility classes.
-     Light-mode values; .geu-widget.dark overrides below. */
+     Light-mode values; .oe-widget.dark overrides below. */
   --color-background: oklch(1 0 0);
   --color-foreground: oklch(0.145 0 0);
   --color-card: oklch(1 0 0);
@@ -145,9 +145,9 @@
   --color-danger: oklch(0.567 0.218 27);
 }
 
-/* Re-emit the same tokens directly on .geu-widget so they resolve inside
+/* Re-emit the same tokens directly on .oe-widget so they resolve inside
    the Shadow DOM (where :root does not match). Identical values to @theme. */
-.geu-widget {
+.oe-widget {
   --color-background: oklch(1 0 0);
   --color-foreground: oklch(0.145 0 0);
   --color-card: oklch(1 0 0);
@@ -167,7 +167,7 @@
 }
 
 /* Dark-mode overrides — mirrors .dark in packages/ui/src/styles/globals.css. */
-.geu-widget.dark {
+.oe-widget.dark {
   --color-background: oklch(0.145 0 0);
   --color-foreground: oklch(0.985 0 0);
   --color-card: oklch(0.205 0 0);
@@ -184,74 +184,74 @@
 }
 
 /* Marquee Layout */
-.geu-marquee {
+.oe-marquee {
   @apply overflow-hidden;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
 }
-.geu-marquee-row {
+.oe-marquee-row {
   @apply overflow-hidden;
 }
-.geu-marquee-track {
+.oe-marquee-track {
   display: flex;
   flex-wrap: nowrap;
   gap: 0.75rem;
   width: max-content;
-  animation: geu-marquee 100s linear infinite;
+  animation: oe-marquee 100s linear infinite;
 }
-.geu-marquee-track-reverse {
-  animation-name: geu-marquee-reverse;
+.oe-marquee-track-reverse {
+  animation-name: oe-marquee-reverse;
 }
-.geu-marquee:hover .geu-marquee-track {
+.oe-marquee:hover .oe-marquee-track {
   animation-play-state: paused;
 }
-.geu-marquee-item {
+.oe-marquee-item {
   flex: 0 0 280px;
   width: 280px;
   min-width: 0;
 }
-@keyframes geu-marquee {
+@keyframes oe-marquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(calc(-50% - 0.375rem)); }
 }
-@keyframes geu-marquee-reverse {
+@keyframes oe-marquee-reverse {
   0% { transform: translateX(calc(-50% - 0.375rem)); }
   100% { transform: translateX(0); }
 }
 
 /* Masonry Layout */
-.geu-masonry {
+.oe-masonry {
   columns: 1;
   column-gap: 0.75rem;
 }
-.geu-masonry-item {
+.oe-masonry-item {
   break-inside: avoid;
   @apply mb-3;
 }
 @media (min-width: 540px) {
-  .geu-masonry { columns: 2; }
+  .oe-masonry { columns: 2; }
 }
 @media (min-width: 800px) {
-  .geu-masonry { columns: 3; }
+  .oe-masonry { columns: 3; }
 }
 
 /* Empty / error placeholders — neutral and compact so they do not
    dominate a host page. Variants: -blocked, -not-found, -unavailable,
    -config. All share the base style; variants can override if needed. */
-.geu-empty {
+.oe-empty {
   @apply flex items-center justify-center py-8 px-4 text-center text-sm text-gray-500
          border border-dashed border-gray-200 rounded-md;
 }
-.dark .geu-empty {
+.dark .oe-empty {
   @apply text-gray-400 border-gray-800;
 }
 
 /* =========================================================================
-   Watermark / "Powered by openembed/ui" — branding lockdown.
+   Watermark / "Powered by openembedui" — branding lockdown.
 
    Always-white full-width bar that matches the marketing brand mark
-   (black ⌥ square + openembed/ui wordmark). DELIBERATELY uses fixed
+   (black ⌥ square + openembedui wordmark). DELIBERATELY uses fixed
    colors (no theme tokens), so even if an owner overrides every other
    token in `themeOverrides`, the brand attribution stays consistent.
 
@@ -260,12 +260,12 @@
      - The OKLCH validator on themeOverrides blocks CSS injection, so
        there's no way for an owner's saved config to land an !important
        rule that beats this — !important here is the upper bound.
-     - Scoping is `.geu-widget` so it never affects host-page styles.
+     - Scoping is `.oe-widget` so it never affects host-page styles.
 
    Selector specificity climbs to 0,2,0 via the descendant combinator
-   so it beats the base `.geu-widget a` rule (0,1,1).
+   so it beats the base `.oe-widget a` rule (0,1,1).
    ========================================================================= */
-.geu-widget .geu-footer {
+.oe-widget .oe-footer {
   display: flex !important;
   align-items: center;
   justify-content: center;
@@ -287,7 +287,7 @@
   pointer-events: auto !important;
   transition: border-color 0.15s ease, transform 0.15s ease;
 }
-.geu-widget .geu-footer:hover {
+.oe-widget .oe-footer:hover {
   border-color: rgba(0, 0, 0, 0.2);
   transform: translateY(-1px);
 }
@@ -295,7 +295,7 @@
 /* Logo: a black 16px rounded square with a white ⌥ glyph — exactly the
    mark used on the landing page nav (apps/dashboard/(marketing)/...nav).
    Sized down for inline use. */
-.geu-widget .geu-footer-mark {
+.oe-widget .oe-footer-mark {
   display: inline-grid !important;
   place-items: center;
   width: 16px;
@@ -311,7 +311,7 @@
   flex-shrink: 0;
 }
 
-.geu-widget .geu-footer-text {
+.oe-widget .oe-footer-text {
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.1em;
@@ -319,7 +319,7 @@
   color: rgba(0, 0, 0, 0.45) !important;
 }
 
-.geu-widget .geu-footer-brand {
+.oe-widget .oe-footer-brand {
   font-family: ui-monospace, 'Geist Mono', 'JetBrains Mono', 'SF Mono', Menlo, monospace;
   font-size: 12px;
   font-weight: 600;

@@ -1,0 +1,69 @@
+name: Bug report
+description: Something renders wrong, errors out, or does not behave as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please never paste secrets, tokens, or `.env` contents.
+        For security issues, use "Report a vulnerability" instead — see SECURITY.md.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it happen?
+      options:
+        - Hosted instance
+        - Self-hosted (my own deployment)
+        - Static export (widget-data.json)
+        - Local preview / contributing
+  - type: input
+    id: version
+    attributes:
+      label: Commit or deployment
+      description: Commit SHA, or "hosted" if you saw it on the hosted instance
+    validations:
+      required: true
+  - type: dropdown
+    id: layout
+    attributes:
+      label: Layout
+      options:
+        - grid
+        - list
+        - timeline
+        - single-card
+        - marquee
+        - masonry
+        - highlight
+        - not layout-specific
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction
+      description: Minimal embed snippet, JSON, or steps. Redact IDs you consider private.
+      render: markdown
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Browser / OS / runtime
+      placeholder: Safari 18.2 on macOS 15.2
+  - type: textarea
+    id: console
+    attributes:
+      label: Console output
+      description: Errors from the page console, if any
+      render: shell

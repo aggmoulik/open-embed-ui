@@ -2,29 +2,29 @@
 
 import { lazy, Suspense, type CSSProperties } from 'react';
 import type { Contribution, WidgetConfig, WidgetLayout } from '@/types';
-import { resolveThemeTokens } from '@open-embed-ui/widget-components';
+import { resolveThemeTokens } from '@openembedui/widget-components';
 import { useDashboardDarkMode } from '@/lib/use-dashboard-dark-mode';
 
 const GridLayout = lazy(() =>
-  import('@open-embed-ui/widget-components').then((m) => ({ default: m.GridLayout })),
+  import('@openembedui/widget-components').then((m) => ({ default: m.GridLayout })),
 );
 const ListLayout = lazy(() =>
-  import('@open-embed-ui/widget-components').then((m) => ({ default: m.ListLayout })),
+  import('@openembedui/widget-components').then((m) => ({ default: m.ListLayout })),
 );
 const TimelineLayout = lazy(() =>
-  import('@open-embed-ui/widget-components').then((m) => ({ default: m.TimelineLayout })),
+  import('@openembedui/widget-components').then((m) => ({ default: m.TimelineLayout })),
 );
 const SingleCardLayout = lazy(() =>
-  import('@open-embed-ui/widget-components').then((m) => ({ default: m.SingleCardLayout })),
+  import('@openembedui/widget-components').then((m) => ({ default: m.SingleCardLayout })),
 );
 const MarqueeLayout = lazy(() =>
-  import('@open-embed-ui/widget-components').then((m) => ({ default: m.MarqueeLayout })),
+  import('@openembedui/widget-components').then((m) => ({ default: m.MarqueeLayout })),
 );
 const MasonryLayout = lazy(() =>
-  import('@open-embed-ui/widget-components').then((m) => ({ default: m.MasonryLayout })),
+  import('@openembedui/widget-components').then((m) => ({ default: m.MasonryLayout })),
 );
 const HighlightLayout = lazy(() =>
-  import('@open-embed-ui/widget-components').then((m) => ({ default: m.HighlightLayout })),
+  import('@openembedui/widget-components').then((m) => ({ default: m.HighlightLayout })),
 );
 
 const layouts: Record<WidgetLayout, React.LazyExoticComponent<React.ComponentType<LayoutProps>>> = {
@@ -81,7 +81,7 @@ export function WidgetRenderer({ contributions, config, previewMode }: WidgetRen
   const previewStyle = buildPreviewStyle(tokens);
 
   return (
-    <div className={`geu-widget${isDark ? 'dark' : ''}`} style={previewStyle}>
+    <div className={`oe-widget${isDark ? 'dark' : ''}`} style={previewStyle}>
       <Suspense
         fallback={
           <div className="text-muted-foreground py-12 text-center text-sm">Loading layout...</div>

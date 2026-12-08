@@ -6,6 +6,9 @@ import { WidgetHost } from '../components/WidgetHost';
 export function Preview() {
   const params = new URLSearchParams(window.location.search);
   const widgetId = params.get('id') ?? '';
+  // No widget ID? Fall back to the bundled fixture so the preview runs with
+  // zero infrastructure (no database, no auth, no API) — the contributor path.
+  const dataSrc = params.get('src') ?? (widgetId ? '' : '/fixtures/demo.json');
   const initialTheme = params.get('theme') ?? 'system';
   const baseUrl = params.get('baseUrl') ?? window.location.origin;
 
@@ -15,14 +18,15 @@ export function Preview() {
 
   // Fetch widget name
   useEffect(() => {
-    if (!widgetId) return;
-    fetch(`${baseUrl}/api/embed/${widgetId}`)
+    const url = dataSrc || `${baseUrl}/api/embed/${widgetId}`;
+    if (!widgetId && !dataSrc) return;
+    fetch(url)
       .then((r) => r.json())
       .then((data) => {
         if (data.widget?.name) setWidgetName(data.widget.name);
       })
       .catch(() => {});
-  }, [widgetId, baseUrl]);
+  }, [widgetId, dataSrc, baseUrl]);
 
   // Apply theme class to root
   useEffect(() => {
@@ -37,13 +41,13 @@ export function Preview() {
     }
   }, [theme]);
 
-  if (!widgetId) {
+  if (!widgetId && !dataSrc) {
     return (
       <div class="preview-app">
         <div class="preview-error">
-          <p>No widget ID provided.</p>
+          <p>No widget ID or fixture provided.</p>
           <p style={{ marginTop: '8px', color: '#9ca3af' }}>
-            Usage: <code>?id=YOUR_WIDGET_ID</code>
+            Usage: <code>?id=YOUR_WIDGET_ID</code> or <code>?src=/fixtures/demo.json</code>
           </p>
         </div>
       </div>
@@ -60,9 +64,14 @@ export function Preview() {
         onViewportChange={setViewport}
       />
       <ViewportFrame viewport={viewport}>
-        <WidgetHost widgetId={widgetId} theme={theme} baseUrl={baseUrl} />
+        <WidgetHost
+          widgetId={widgetId || undefined}
+          dataSrc={dataSrc || undefined}
+          theme={theme}
+          baseUrl={baseUrl}
+        />
       </ViewportFrame>
-      <div class="preview-footer">Powered by Open Embed UI</div>
+      <div class="preview-footer">Powered by openembedui</div>
     </div>
   );
 }
