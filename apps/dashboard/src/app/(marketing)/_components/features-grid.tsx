@@ -2,7 +2,7 @@ const FEATURES = [
   {
     num: '01',
     title: 'Shadow DOM isolation',
-    body: 'Widget ships its own styles inside a Shadow DOM. No CSS leaks in, no CSS leaks out — drop it into a Tailwind site, a Hugo blog, or a hand-written README without surprises.',
+    body: 'Widget ships its own styles inside a Shadow DOM. No CSS leaks in, no CSS leaks out — drop it into a Tailwind site, a Hugo blog, or a hand-written static site without surprises.',
   },
   {
     num: '02',
@@ -12,7 +12,7 @@ const FEATURES = [
   {
     num: '03',
     title: 'Per-widget origin allowlist',
-    body: 'Default-deny security. Declare exactly which domains can embed each widget — wildcards supported, leak alerts in your dashboard.',
+    body: 'Default-deny security. Declare exactly which domains can embed each widget — wildcards supported, and unauthorized origins get a neutral 403 with no payload.',
   },
   {
     num: '04',
@@ -21,8 +21,8 @@ const FEATURES = [
   },
   {
     num: '05',
-    title: 'Edge-deployed, <100 KB',
-    body: 'Slim Cloudflare Worker (~96 KB gzipped) serves the live API. Widget itself stays under 19 KB gzipped on the wire.',
+    title: 'Edge-deployed',
+    body: 'Slim Cloudflare Worker (~100 KB gzipped) serves the live API. The widget itself stays around 18 KB gzipped on the wire.',
   },
   {
     num: '06',

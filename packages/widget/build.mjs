@@ -3,7 +3,7 @@
  *
  * Vite library mode supports one entry per build, so we run Vite multiple
  * times to produce all 9 output bundles:
- *   - widget.js          (IIFE, all 12 layouts, dynamic-imports inlined)
+ *   - widget.js          (IIFE, all 7 layouts, dynamic-imports inlined)
  *   - widget-<layout>.js (IIFE × 7 production layouts)
  *   - index.mjs          (ESM with code-splitting, Preact external)
  *
@@ -44,7 +44,7 @@ function iifeConfig({ entry, fileName }) {
       emptyOutDir: false,
       lib: {
         entry,
-        name: 'GitHubEmbedWidget',
+        name: 'OpenEmbedUI',
         formats: ['iife'],
         fileName: () => fileName,
       },
@@ -54,7 +54,7 @@ function iifeConfig({ entry, fileName }) {
       minify: 'terser',
       terserOptions: {
         compress: { drop_console: true, drop_debugger: true },
-        mangle: { reserved: ['GitHubEmbedWidget'] },
+        mangle: { reserved: ['OpenEmbedUI'] },
       },
       sourcemap: false,
       // Library mode would emit a separate widget.css. We want the CSS

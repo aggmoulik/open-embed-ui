@@ -1,7 +1,7 @@
 'use client';
 
-import { useCallback, useMemo, useState } from 'react';
-import { Button } from '@open-embed-ui/ui/components/button';
+import { useCallback, useState } from 'react';
+import { Button } from '@openembedui/ui/components/button';
 import { Code, Copy, Check, X } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -11,48 +11,20 @@ interface EmbedCodeModalProps {
   onClose: () => void;
 }
 
-type Tab = 'script' | 'npm';
-
 export function EmbedCodeModal({ widgetId, open, onClose }: EmbedCodeModalProps) {
-  const [tab, setTab] = useState<Tab>('script');
   const [copied, setCopied] = useState(false);
 
   const baseUrl = typeof window !== 'undefined' ? window.location.origin : '';
-
-  // Memoize so `copyCode`'s deps are stable across renders — otherwise the
-  // object literal would be a fresh reference each render and break the
-  // useCallback memoization (react-hooks/exhaustive-deps warning).
-  const codes = useMemo(
-    () => ({
-      script: `<script async src="${baseUrl}/widget.js" data-widget-id="${widgetId}"></script>`,
-      npm: `import { mount } from '@open-embed-ui/widget';\nmount('#my-widget', { widgetId: '${widgetId}', baseUrl: '${baseUrl}' });`,
-    }),
-    [baseUrl, widgetId],
-  );
+  const snippet = `<script async src="${baseUrl}/widget.js" data-widget-id="${widgetId}"></script>`;
 
   const copyCode = useCallback(() => {
-    navigator.clipboard.writeText(codes[tab]);
+    navigator.clipboard.writeText(snippet);
     setCopied(true);
     toast.success('Embed code copied to clipboard');
     setTimeout(() => setCopied(false), 2000);
-  }, [codes, tab]);
+  }, [snippet]);
 
   if (!open) return null;
-
-  const tabs: { key: Tab; label: string; description: string }[] = [
-    {
-      key: 'script',
-      label: 'Script Tag',
-      description:
-        'Shadow DOM widget. Paste anywhere — styles are fully isolated from your site. Only 9.6KB gzipped.',
-    },
-    {
-      key: 'npm',
-      label: 'npm Package',
-      description:
-        'Install @open-embed-ui/widget and mount programmatically. Preact as peer dependency.',
-    },
-  ];
 
   return (
     <div
@@ -73,22 +45,9 @@ export function EmbedCodeModal({ widgetId, open, onClose }: EmbedCodeModalProps)
           </Button>
         </div>
 
-        <div className="mt-4 flex gap-2">
-          {tabs.map((t) => (
-            <Button
-              key={t.key}
-              variant={tab === t.key ? 'default' : 'outline'}
-              size="sm"
-              onClick={() => setTab(t.key)}
-            >
-              {t.label}
-            </Button>
-          ))}
-        </div>
-
-        <div className="mt-3">
+        <div className="mt-4">
           <pre className="bg-muted max-h-40 overflow-auto rounded-lg p-3 text-xs">
-            <code>{codes[tab]}</code>
+            <code>{snippet}</code>
           </pre>
         </div>
 
@@ -100,7 +59,8 @@ export function EmbedCodeModal({ widgetId, open, onClose }: EmbedCodeModalProps)
         </div>
 
         <p className="text-muted-foreground mt-3 text-xs">
-          {tabs.find((t) => t.key === tab)?.description}
+          Shadow DOM widget. Paste anywhere — styles are fully isolated from your site. Around 18 KB
+          gzipped.
         </p>
       </div>
     </div>

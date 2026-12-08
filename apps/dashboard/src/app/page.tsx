@@ -13,7 +13,7 @@ export const dynamic = 'force-dynamic';
 
 const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000';
 const ogImage = `${baseUrl}/api/og/landing`;
-const title = 'Open Embed UI — Show off your open-source PRs anywhere';
+const title = 'openembedui — Show off your open-source PRs anywhere';
 const description =
   'Drop a single <script> tag on your blog, portfolio, or README. Get a live widget of your merged contributions — seven layouts, fully themeable, no iframes, no API keys, no maintenance.';
 
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     title,
     description,
     url: baseUrl,
-    siteName: 'Open Embed UI',
+    siteName: 'openembedui',
     images: [{ url: ogImage, width: 1200, height: 630 }],
     type: 'website',
   },

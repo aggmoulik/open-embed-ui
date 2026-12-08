@@ -25,7 +25,7 @@ export function Section({
     >
       <div className="border-border bg-muted/30 flex items-center justify-between border-b border-dashed px-4 py-2">
         <span className="text-muted-foreground font-mono text-[10px] uppercase tracking-[0.08em]">
-          // {title}
+          {'// '}{title}
         </span>
         {required ? (
           <span className="text-destructive font-mono text-[10px] uppercase tracking-[0.08em]">

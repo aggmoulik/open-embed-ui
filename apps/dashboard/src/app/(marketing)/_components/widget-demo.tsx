@@ -17,7 +17,7 @@ const PRS: Pr[] = [
     tag: 'feat',
     scope: 'widget',
     title: 'add masonry layout with container queries',
-    repo: 'aggmoulik/github-embed-ui',
+    repo: 'aggmoulik/openembedui',
     add: 287,
     del: 14,
     date: '2026-05-12',
@@ -26,7 +26,7 @@ const PRS: Pr[] = [
     tag: 'fix',
     scope: 'embed',
     title: 'enforce per-widget origin allowlist',
-    repo: 'aggmoulik/github-embed-ui',
+    repo: 'aggmoulik/openembedui',
     add: 94,
     del: 23,
     date: '2026-05-08',
@@ -35,7 +35,7 @@ const PRS: Pr[] = [
     tag: 'perf',
     scope: 'widget',
     title: 'shave 4 KB off gzipped bundle',
-    repo: 'aggmoulik/github-embed-ui',
+    repo: 'aggmoulik/openembedui',
     add: 31,
     del: 72,
     date: '2026-05-01',
@@ -44,7 +44,7 @@ const PRS: Pr[] = [
     tag: 'refactor',
     scope: 'core',
     title: 'split renderer from data adapter',
-    repo: 'aggmoulik/github-embed-ui',
+    repo: 'aggmoulik/openembedui',
     add: 412,
     del: 388,
     date: '2026-04-24',
@@ -71,7 +71,7 @@ export function WidgetDemo() {
           </h2>
           <p className="text-muted-foreground max-w-[620px] text-[16px]">
             Same React component, same data shape, same Shadow DOM as what you&apos;d embed. Real
-            DOM nodes, real CSS isolation, real &lt;300ms first paint.
+            DOM nodes, real CSS isolation, and a bundle small enough to paint fast.
           </p>
         </div>
 

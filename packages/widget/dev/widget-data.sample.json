@@ -2,7 +2,7 @@
   "widget": {
     "name": "Sample Static Widget",
     "config": {
-      "layout": "scorecard",
+      "layout": "grid",
       "theme": "system",
       "maxItems": 6
     }

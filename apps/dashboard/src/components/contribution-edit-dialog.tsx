@@ -8,16 +8,16 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@open-embed-ui/ui/components/dialog';
-import { Button } from '@open-embed-ui/ui/components/button';
-import { Checkbox } from '@open-embed-ui/ui/components/checkbox';
-import { Input } from '@open-embed-ui/ui/components/input';
-import { Label } from '@open-embed-ui/ui/components/label';
-import { Textarea } from '@open-embed-ui/ui/components/textarea';
+} from '@openembedui/ui/components/dialog';
+import { Button } from '@openembedui/ui/components/button';
+import { Checkbox } from '@openembedui/ui/components/checkbox';
+import { Input } from '@openembedui/ui/components/input';
+import { Label } from '@openembedui/ui/components/label';
+import { Textarea } from '@openembedui/ui/components/textarea';
 import { ExternalLink, Loader2, X } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Contribution } from '@/types';
-import { PREDEFINED_LABELS, LABELS_MAX_COUNT, getDisplayLabels } from '@open-embed-ui/types';
+import { PREDEFINED_LABELS, LABELS_MAX_COUNT, getDisplayLabels } from '@openembedui/types';
 import { useUpdateContribution } from '@/hooks';
 import {
   BLOG_URL_MAX,

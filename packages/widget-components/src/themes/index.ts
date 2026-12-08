@@ -1,7 +1,7 @@
-// Re-export from @open-embed-ui/types so the dashboard's existing
-// `import { PRESETS, resolveThemeTokens } from '@open-embed-ui/widget-components'`
+// Re-export from @openembedui/types so the dashboard's existing
+// `import { PRESETS, resolveThemeTokens } from '@openembedui/widget-components'`
 // keeps working, while the actual data + helper live in `types` (no React
-// deps) so server-side code (embed payload normalization in @open-embed-ui/db)
+// deps) so server-side code (embed payload normalization in @openembedui/db)
 // can also use it without pulling React/Preact in.
-export { PRESETS, resolveThemeTokens } from '@open-embed-ui/types';
-export type { ThemePreset } from '@open-embed-ui/types';
+export { PRESETS, resolveThemeTokens } from '@openembedui/types';
+export type { ThemePreset } from '@openembedui/types';

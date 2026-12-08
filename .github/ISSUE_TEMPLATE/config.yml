@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Self-hosting guide
+    url: https://github.com/aggmoulik/openembedui/blob/main/docs/self-hosting.md
+    about: Turso, GitHub OAuth, Vercel, and the Cloudflare Worker, step by step.
+  - name: Layout authoring
+    url: https://github.com/aggmoulik/openembedui/blob/main/docs/layouts.md
+    about: How to add or modify a layout without setting up the backend.
+  - name: Security issue
+    url: https://github.com/aggmoulik/openembedui/security/advisories/new
+    about: Report vulnerabilities privately.

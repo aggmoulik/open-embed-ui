@@ -5,8 +5,8 @@ import type {
   ThemeTokenKey,
   ThemeOverrides,
   WidgetConfig,
-} from '@open-embed-ui/types';
-import { PRESETS } from '@open-embed-ui/widget-components';
+} from '@openembedui/types';
+import { PRESETS } from '@openembedui/widget-components';
 import { Section, Field } from '../section';
 import { ColorRow } from './color-row';
 

@@ -3,6 +3,6 @@
  * users who pick a layout at build time.
  */
 import { bootWithLayout } from '../boot';
-import { HighlightLayout } from '@open-embed-ui/widget-components';
+import { HighlightLayout } from '@openembedui/widget-components';
 
 bootWithLayout('highlight', HighlightLayout);

@@ -1,5 +1,5 @@
 import { PRCard } from '../PRCard';
-import type { BaseContribution as Contribution } from '@open-embed-ui/types';
+import type { BaseContribution as Contribution } from '@openembedui/types';
 
 interface GridLayoutProps {
   contributions: Contribution[];

@@ -8,9 +8,9 @@ import {
   getLabelColor,
   safeHref,
   safeImgSrc,
-} from '@open-embed-ui/types';
+} from '@openembedui/types';
 import { PRCard } from '../PRCard';
-import type { BaseContribution as Contribution } from '@open-embed-ui/types';
+import type { BaseContribution as Contribution } from '@openembedui/types';
 
 interface HighlightLayoutProps {
   contributions: Contribution[];

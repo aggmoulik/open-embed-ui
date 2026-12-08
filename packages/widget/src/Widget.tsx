@@ -56,7 +56,7 @@ export function Widget({ options, LayoutComponent: injectedLayout, layoutResolve
           // Origin not on the widget's allowlist. Log once for the dev;
           // user-facing text is deliberately neutral (no data leak).
           console.warn(
-            '[Open Embed UI] This domain is not on the widget\'s allowlist. ' +
+            '[openembedui] This domain is not on the widget\'s allowlist. ' +
               'Ask the widget owner to add your domain in the dashboard.',
           );
           throw new WidgetError('blocked');
@@ -72,7 +72,7 @@ export function Widget({ options, LayoutComponent: injectedLayout, layoutResolve
         if (err instanceof WidgetError) {
           setErrorKind(err.kind);
         } else {
-          console.warn('[Open Embed UI] Fetch failed — likely a CORS or network error.', err);
+          console.warn('[openembedui] Fetch failed — likely a CORS or network error.', err);
           setErrorKind('unavailable');
         }
       })
@@ -116,7 +116,7 @@ export function Widget({ options, LayoutComponent: injectedLayout, layoutResolve
     }
   }, [data, resolvedLayout]);
 
-  if (loading) return <div class="geu-loading">Loading...</div>;
+  if (loading) return <div class="oe-loading">Loading...</div>;
   if (errorKind) return <ErrorPlaceholder kind={errorKind} />;
   if (!data || !resolvedLayout) return null;
 
@@ -131,11 +131,11 @@ export function Widget({ options, LayoutComponent: injectedLayout, layoutResolve
         href="https://open-embed-ui.vercel.app/"
         target="_blank"
         rel="noopener noreferrer"
-        class="geu-footer"
+        class="oe-footer"
       >
-        <span class="geu-footer-mark" aria-hidden="true">⌥</span>
-        <span class="geu-footer-text">Powered by</span>
-        <span class="geu-footer-brand">openembed/ui</span>
+        <span class="oe-footer-mark" aria-hidden="true">⌥</span>
+        <span class="oe-footer-text">Powered by</span>
+        <span class="oe-footer-brand">openembedui</span>
       </a>
     </div>
   );
@@ -157,7 +157,7 @@ function ErrorPlaceholder({ kind }: { kind: ErrorKind }) {
     config: 'Widget configuration error. Check the embed snippet.',
   };
   return (
-    <div class={`geu-empty geu-empty-${kind}`} role="status" aria-live="polite">
+    <div class={`oe-empty oe-empty-${kind}`} role="status" aria-live="polite">
       {messages[kind]}
     </div>
   );

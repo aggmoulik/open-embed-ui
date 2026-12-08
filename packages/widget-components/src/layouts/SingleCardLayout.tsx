@@ -5,8 +5,8 @@ import {
   getLabelColor,
   safeHref,
   safeImgSrc,
-} from '@open-embed-ui/types';
-import type { BaseContribution as Contribution } from '@open-embed-ui/types';
+} from '@openembedui/types';
+import type { BaseContribution as Contribution } from '@openembedui/types';
 
 interface SingleCardLayoutProps {
   contributions: Contribution[];

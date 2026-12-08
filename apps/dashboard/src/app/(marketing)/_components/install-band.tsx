@@ -5,16 +5,13 @@ interface Target {
 
 const TARGETS: Target[] = [
   { name: '<script>', status: 'ready' },
+  { name: 'plain HTML', status: 'ready' },
   { name: 'React', status: 'ready' },
+  { name: 'Next.js', status: 'ready' },
   { name: 'Astro', status: 'ready' },
-  { name: 'Next.js', status: 'soon' },
   { name: 'Hugo', status: 'soon' },
   { name: 'Jekyll', status: 'soon' },
   { name: '11ty', status: 'soon' },
-  { name: 'Notion', status: 'soon' },
-  { name: 'Bear blog', status: 'soon' },
-  { name: 'plain HTML', status: 'soon' },
-  { name: 'README.md', status: 'soon' },
 ];
 
 export function InstallBand() {

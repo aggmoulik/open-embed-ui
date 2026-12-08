@@ -2,8 +2,8 @@ import type { NextRequest } from 'next/server';
 import { db, widgets, isValidOriginEntry } from '@/lib/db';
 import { eq, and } from 'drizzle-orm';
 import { getSession, errorResponse } from '@/lib/auth-server';
-import { sanitizeOverrides } from '@open-embed-ui/types';
-import type { WidgetConfig, ThemeOverrides } from '@open-embed-ui/types';
+import { sanitizeOverrides } from '@openembedui/types';
+import type { WidgetConfig, ThemeOverrides } from '@openembedui/types';
 
 export const dynamic = 'force-dynamic';
 

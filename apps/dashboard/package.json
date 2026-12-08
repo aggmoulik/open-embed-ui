@@ -1,5 +1,5 @@
 {
-  "name": "@open-embed-ui/dashboard",
+  "name": "@openembedui/dashboard",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -11,10 +11,10 @@
     "format:check": "prettier --check \"src/**/*.{ts,tsx,js,jsx,json,css}\""
   },
   "dependencies": {
-    "@open-embed-ui/db": "workspace:*",
-    "@open-embed-ui/types": "workspace:*",
-    "@open-embed-ui/ui": "workspace:*",
-    "@open-embed-ui/widget-components": "workspace:*",
+    "@openembedui/db": "workspace:*",
+    "@openembedui/types": "workspace:*",
+    "@openembedui/ui": "workspace:*",
+    "@openembedui/widget-components": "workspace:*",
     "better-auth": "1.5.6",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",

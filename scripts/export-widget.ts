@@ -26,7 +26,7 @@ const WIDGET_PKG_JSON = join(REPO_ROOT, 'packages', 'widget', 'package.json');
 const WIDGET_SRC_DIR = join(REPO_ROOT, 'packages', 'widget', 'src');
 const DB_PACKAGE_DIR = join(REPO_ROOT, 'packages', 'db');
 
-import { getEmbedPayload } from '@open-embed-ui/db';
+import { getEmbedPayload } from '@openembedui/db';
 
 /**
  * Normalize file:./… URLs from packages/db/.env so they resolve relative to the
@@ -195,7 +195,7 @@ async function main() {
 
   // 5. Copy widget.js (and source map if present) — picks the slim per-layout
   // bundle when the widget's layout has one, falls back to the all-layouts
-  // bundle for admin-only receipt-family layouts (terminal/scorecard/etc.).
+  // bundle otherwise.
   const PER_LAYOUT = new Set([
     'grid',
     'list',

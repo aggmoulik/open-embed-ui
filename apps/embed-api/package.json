@@ -1,5 +1,5 @@
 {
-  "name": "@open-embed-ui/embed-api",
+  "name": "@openembedui/embed-api",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -10,12 +10,12 @@
     "tail": "wrangler tail"
   },
   "dependencies": {
-    "@open-embed-ui/db": "workspace:*",
+    "@openembedui/db": "workspace:*",
     "hono": "^4.10.4"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20251101.0",
-    "@open-embed-ui/widget": "workspace:*",
+    "@openembedui/widget": "workspace:*",
     "typescript": "5.9.3",
     "wrangler": "^4.83.0"
   }

@@ -66,7 +66,7 @@ export default async function PublicProfilePage({ params }: Props) {
             >
               ⌥
             </span>
-            <span>openembed/ui</span>
+            <span>openembedui</span>
           </a>
           <span className="text-muted-foreground font-mono text-[11px]">public profile</span>
         </div>
@@ -150,7 +150,7 @@ export default async function PublicProfilePage({ params }: Props) {
             </span>
             powered by{' '}
             <a href={homeHref} className="text-foreground underline underline-offset-2">
-              openembed/ui
+              openembedui
             </a>
           </span>
           <span>build your own at {homeHref.replace(/^https?:\/\//, '')}</span>

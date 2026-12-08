@@ -1,5 +1,5 @@
 import { sqliteTable, text, integer } from 'drizzle-orm/sqlite-core';
-import type { WidgetConfig } from '@open-embed-ui/types';
+import type { WidgetConfig } from '@openembedui/types';
 
 export const users = sqliteTable('users', {
   id: text('id').primaryKey(),
@@ -82,9 +82,9 @@ export const widgets = sqliteTable('widgets', {
   // Per-widget origin allowlist enforced by the embed-api worker and the
   // dashboard's /api/embed route. Each entry is either an exact origin
   // (e.g. "https://aggmoulik.github.io") or a wildcard subdomain
-  // (e.g. "*.aggmoulik.com"). When `null`, the widget is unrestricted —
-  // any origin can fetch the payload (back-compat for existing widgets
-  // and the default for new widgets unless the owner opts in).
+  // (e.g. "*.aggmoulik.com"). Access is default-deny: when the list is
+  // `null` or empty, the widget matches no origin and the embed API
+  // returns 403 everywhere.
   allowedOrigins: text('allowed_origins', { mode: 'json' }).$type<string[]>(),
   deletedAt: integer('deleted_at', { mode: 'timestamp' }),
   createdAt: integer('created_at', { mode: 'timestamp' })

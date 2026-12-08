@@ -6,7 +6,7 @@
  * for a single endpoint. Edge-runtime safe.
  */
 
-import { VALID_LABELS, isSafeHttpUrl } from '@open-embed-ui/types';
+import { VALID_LABELS, isSafeHttpUrl } from '@openembedui/types';
 
 export const TITLE_OVERRIDE_MAX = 200;
 export const DESCRIPTION_MAX = 500;
@@ -120,4 +120,4 @@ export function validateUpdateContribution(body: unknown): ValidationResult {
   return { ok: true, data };
 }
 
-export { isSafeHttpUrl, safeHref, safeImgSrc } from '@open-embed-ui/types';
+export { isSafeHttpUrl, safeHref, safeImgSrc } from '@openembedui/types';

@@ -1,5 +1,5 @@
 {
-  "name": "@open-embed-ui/widget-components",
+  "name": "@openembedui/widget-components",
   "version": "0.1.0",
   "private": true,
   "main": "./src/index.ts",
@@ -13,7 +13,7 @@
     "react-dom": "^18 || ^19"
   },
   "dependencies": {
-    "@open-embed-ui/types": "workspace:*"
+    "@openembedui/types": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "^19",

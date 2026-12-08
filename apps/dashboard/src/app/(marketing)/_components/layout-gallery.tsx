@@ -1,7 +1,5 @@
-// Mini-previews for each of the 12 production layouts. Visual-only — no real data.
-// Mirrors `apps/dashboard/src/lib/layouts.ts` as the canonical list.
-// `featured: true` → shipping in the public widget builder.
-// `featured: false` → admin-only today, shown here with a SOON badge.
+// Mini-previews for each of the 7 production layouts. Visual-only — no real data.
+// Mirrors `apps/dashboard/src/lib/layouts.ts`, which is the canonical list.
 
 type BarProps = { w?: string; tone?: 'muted' | 'dark' | 'border'; h?: number };
 function Bar({ w = '60%', tone = 'border', h = 6 }: BarProps) {
@@ -156,132 +154,22 @@ function PMasonry() {
   );
 }
 
-function PReceipt() {
-  return (
-    <div
-      className="relative h-full rounded-[2px] p-2 font-mono leading-[1.6]"
-      style={{ background: '#fdfcf9', color: '#3f3f46', fontSize: 7 }}
-    >
-      <div
-        className="pb-1 text-center font-bold"
-        style={{ borderBottom: '1px dashed #d4d4d8', marginBottom: 4 }}
-      >
-        ** OPEN EMBED **
-      </div>
-      <div className="flex justify-between">
-        <span>feat masonry</span>
-        <span>+287</span>
-      </div>
-      <div className="flex justify-between">
-        <span>fix origin</span>
-        <span>+94</span>
-      </div>
-      <div className="flex justify-between">
-        <span>perf bundle</span>
-        <span>+31</span>
-      </div>
-      <div
-        className="mt-1 flex justify-between pt-1 font-bold"
-        style={{ borderTop: '1px dashed #d4d4d8' }}
-      >
-        <span>TOTAL</span>
-        <span>+412</span>
-      </div>
-    </div>
-  );
-}
-
-function PScorecard() {
-  const stats = [
-    { n: '47', l: 'merged' },
-    { n: '12', l: 'repos' },
-    { n: '8.4k', l: 'added' },
-    { n: '2.1k', l: 'removed' },
-  ];
-  return (
-    <div className="grid h-full grid-cols-2 gap-1.5">
-      {stats.map((s) => (
-        <div
-          key={s.l}
-          className="border-border bg-background flex flex-col justify-center rounded-sm border p-1.5"
-        >
-          <div className="text-foreground font-mono text-[14px] leading-none font-bold">{s.n}</div>
-          <div className="text-muted-foreground font-mono text-[7px] tracking-[0.06em] uppercase">
-            {s.l}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function PGitlog() {
-  return (
-    <div className="font-mono leading-[1.5]" style={{ fontSize: 8 }}>
-      {['a3f2c1', 'b9e201', 'c8d7e0', 'd6e423'].map((h) => (
-        <div key={h} className="mb-1 flex items-center gap-1.5">
-          <span className="text-warn">●</span>
-          <span className="text-violet">{h}</span>
-          <Bar w="60%" h={3} />
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function PDevlog() {
-  return (
-    <div className="flex flex-col gap-2">
-      {['MAY 12', 'MAY 08'].map((d) => (
-        <div key={d} className="border-foreground border-l-2 pl-2">
-          <div className="text-muted-foreground font-mono text-[8px]">{d}</div>
-          <Bar w="90%" tone="dark" h={4} />
-          <div className="mt-0.5 flex flex-col gap-0.5">
-            <Bar w="100%" h={2} />
-            <Bar w="80%" h={2} />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function PProof() {
-  return (
-    <div className="flex h-full flex-col items-center justify-center gap-1 text-center">
-      <div className="text-muted-foreground font-mono text-[8px]">VERIFIED CONTRIBUTOR</div>
-      <div className="text-foreground font-serif text-[16px] leading-none italic">aggmoulik</div>
-      <div className="text-muted-foreground font-mono text-[7px]">
-        47 merged · 12 repos · since 2021
-      </div>
-    </div>
-  );
-}
-
 interface LayoutEntry {
   name: string;
   slug: string;
   Preview: () => React.ReactElement;
-  featured: boolean;
 }
 
-// Order + featured flag mirror apps/dashboard/src/lib/layouts.ts exactly.
+// Order mirrors apps/dashboard/src/lib/layouts.ts exactly.
 const LAYOUTS: LayoutEntry[] = [
-  { name: 'Grid', slug: 'layouts/grid', Preview: PGrid, featured: true },
-  { name: 'List', slug: 'layouts/list', Preview: PList, featured: true },
-  { name: 'Timeline', slug: 'layouts/timeline', Preview: PTimeline, featured: true },
-  { name: 'Single Card', slug: 'layouts/single-card', Preview: PSingleCard, featured: true },
-  { name: 'Marquee', slug: 'layouts/marquee', Preview: PMarquee, featured: true },
-  { name: 'Masonry', slug: 'layouts/masonry', Preview: PMasonry, featured: true },
-  { name: 'Highlight', slug: 'layouts/highlight', Preview: PHighlight, featured: true },
-  { name: 'Receipt', slug: 'layouts/terminal', Preview: PReceipt, featured: false },
-  { name: 'Scorecard', slug: 'layouts/scorecard', Preview: PScorecard, featured: false },
-  { name: 'Git Log', slug: 'layouts/gitlog', Preview: PGitlog, featured: false },
-  { name: 'Dev Log', slug: 'layouts/devlog', Preview: PDevlog, featured: false },
-  { name: 'Proof of Work', slug: 'layouts/proof', Preview: PProof, featured: false },
+  { name: 'Grid', slug: 'layouts/grid', Preview: PGrid },
+  { name: 'List', slug: 'layouts/list', Preview: PList },
+  { name: 'Timeline', slug: 'layouts/timeline', Preview: PTimeline },
+  { name: 'Single Card', slug: 'layouts/single-card', Preview: PSingleCard },
+  { name: 'Marquee', slug: 'layouts/marquee', Preview: PMarquee },
+  { name: 'Masonry', slug: 'layouts/masonry', Preview: PMasonry },
+  { name: 'Highlight', slug: 'layouts/highlight', Preview: PHighlight },
 ];
-
-const FEATURED_LAYOUTS = LAYOUTS.filter((l) => l.featured);
 
 export function LayoutGallery() {
   return (
@@ -289,7 +177,7 @@ export function LayoutGallery() {
       <div className="mx-auto max-w-[1240px] px-5 sm:px-7">
         <div className="mb-9 max-w-[720px] sm:mb-11">
           <div className="marketing-section-eyebrow text-muted-foreground mb-3 inline-block font-mono text-[11px] tracking-[0.08em] uppercase">
-            03 · {FEATURED_LAYOUTS.length} layouts in production
+            03 · {LAYOUTS.length} layouts in production
           </div>
           <h2 className="mb-3 font-sans text-[32px] leading-[1.1] font-semibold tracking-[-0.025em] sm:text-[38px]">
             Pick the one that matches your site.
@@ -301,7 +189,7 @@ export function LayoutGallery() {
         </div>
 
         <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4">
-          {FEATURED_LAYOUTS.map((L, i) => {
+          {LAYOUTS.map((L, i) => {
             const num = String(i + 1).padStart(2, '0');
             const Preview = L.Preview;
             return (

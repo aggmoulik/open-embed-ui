@@ -76,7 +76,7 @@ export default function LoginPage() {
           >
             ⌥
           </span>
-          <span>openembed/ui</span>
+          <span>openembedui</span>
           <span className="text-muted-foreground/80 font-normal">open beta</span>
         </div>
 

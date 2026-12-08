@@ -99,7 +99,7 @@
 
 <div class="code-section">
   <h2>npm Package Usage</h2>
-  <div class="code-block" id="npm-code">import { mount } from '@open-embed-ui/widget';
+  <div class="code-block" id="npm-code">import { mount } from '@openembedui/widget';
 mount('#my-widget', { widgetId: 'YOUR_WIDGET_ID', baseUrl: 'http://localhost:3000' });</div>
 </div>
 
@@ -114,7 +114,7 @@ document.getElementById('theme-select').addEventListener('change', function(e) {
   currentTheme = e.target.value;
   applyPageTheme();
   // Also notify the widget inside Shadow DOM
-  window.postMessage({ type: 'geu-theme', theme: currentTheme }, '*');
+  window.postMessage({ type: 'oe-theme', theme: currentTheme }, '*');
 });
 
 function applyPageTheme() {
@@ -141,11 +141,11 @@ function loadWidget() {
   // Mount using the npm API
   var container = document.getElementById('widget-container');
   var host = document.createElement('div');
-  host.id = 'geu-host';
+  host.id = 'oe-host';
   container.appendChild(host);
 
-  if (typeof GitHubEmbedWidget !== 'undefined' && GitHubEmbedWidget.mount) {
-    GitHubEmbedWidget.mount(host, {
+  if (typeof OpenEmbedUI !== 'undefined' && OpenEmbedUI.mount) {
+    OpenEmbedUI.mount(host, {
       widgetId: widgetId,
       theme: currentTheme,
       baseUrl: baseUrl,
@@ -159,15 +159,15 @@ function loadWidget() {
   document.getElementById('script-code').textContent =
     '<script async src="' + baseUrl + '/widget.js" data-widget-id="' + widgetId + '"><\/script>';
   document.getElementById('npm-code').textContent =
-    "import { mount } from '@open-embed-ui/widget';\nmount('#my-widget', { widgetId: '" + widgetId + "', baseUrl: '" + baseUrl + "' });";
+    "import { mount } from '@openembedui/widget';\nmount('#my-widget', { widgetId: '" + widgetId + "', baseUrl: '" + baseUrl + "' });";
 }
 
 function clearWidget() {
   var container = document.getElementById('widget-container');
-  var host = document.getElementById('geu-host');
+  var host = document.getElementById('oe-host');
   if (host) {
-    if (typeof GitHubEmbedWidget !== 'undefined' && GitHubEmbedWidget.unmount) {
-      GitHubEmbedWidget.unmount(host);
+    if (typeof OpenEmbedUI !== 'undefined' && OpenEmbedUI.unmount) {
+      OpenEmbedUI.unmount(host);
     }
     host.remove();
   }

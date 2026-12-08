@@ -14,7 +14,7 @@ type TokenCls =
 type Token = [TokenCls, string];
 /** A single rendered code line. `noCopy: true` → render but exclude from clipboard. */
 type Line = { tokens: Token[]; noCopy?: boolean };
-type Snippet = { id: string; label: string; lines: Line[]; hidden?: boolean };
+type Snippet = { id: string; label: string; lines: Line[] };
 
 const TOKEN_CLS: Record<TokenCls, string> = {
   'tk-tag': 'text-pink-700 dark:text-pink-400',
@@ -31,8 +31,6 @@ const TOKEN_CLS: Record<TokenCls, string> = {
 // previews, and custom domains all emit a working snippet.
 const WIDGET_SRC = `${process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'}/widget.js`;
 
-// `hidden: true` is kept in source for when a feature lands later — filtered out
-// of the public tabs via SNIPPETS below. Static/CI is gated until the CLI ships.
 const ALL_SNIPPETS: Snippet[] = [
   {
     id: 'script',
@@ -78,7 +76,7 @@ const ALL_SNIPPETS: Snippet[] = [
       // Display-only footer: helpful context for the reader, not part of the
       // copy-paste payload.
       { tokens: [['tk-com', '']], noCopy: true },
-      { tokens: [['tk-com', '// 19 KB gzipped · Shadow DOM · zero deps']], noCopy: true },
+      { tokens: [['tk-com', '// 18 KB gzipped · Shadow DOM · zero deps']], noCopy: true },
     ],
   },
   {
@@ -188,61 +186,9 @@ const ALL_SNIPPETS: Snippet[] = [
       { tokens: [['tk-punc', '}']] },
     ],
   },
-  // Hidden until the `openembed` CLI ships. Keep the snippet in source so we
-  // can flip `hidden: false` in one line when the export command lands.
-  {
-    id: 'static',
-    label: 'Static / CI',
-    hidden: true,
-    lines: [
-      { tokens: [['tk-com', '# generate a frozen JSON snapshot in CI']] },
-      {
-        tokens: [
-          ['tk-fn', 'npx'],
-          ['tk-punc', ' openembed export '],
-          ['tk-punc', '\\'],
-        ],
-      },
-      {
-        tokens: [
-          ['tk-punc', '  --user '],
-          ['tk-str', 'aggmoulik'],
-          ['tk-punc', ' \\'],
-        ],
-      },
-      {
-        tokens: [
-          ['tk-punc', '  --out '],
-          ['tk-str', 'public/prs.json'],
-          ['tk-punc', ' \\'],
-        ],
-      },
-      {
-        tokens: [
-          ['tk-punc', '  --since '],
-          ['tk-str', '90d'],
-        ],
-      },
-      { tokens: [['tk-com', '']] },
-      { tokens: [['tk-com', '# then point the widget at the static file']] },
-      {
-        tokens: [
-          ['tk-punc', '<'],
-          ['tk-tag', 'pr-stream'],
-          ['tk-punc', ' '],
-          ['tk-attr', 'src'],
-          ['tk-punc', '='],
-          ['tk-str', '"/prs.json"'],
-          ['tk-punc', '></'],
-          ['tk-tag', 'pr-stream'],
-          ['tk-punc', '>'],
-        ],
-      },
-    ],
-  },
 ];
 
-const SNIPPETS: Snippet[] = ALL_SNIPPETS.filter((s) => !s.hidden);
+const SNIPPETS: Snippet[] = ALL_SNIPPETS;
 
 export function CodeCard() {
   const [tab, setTab] = useState<string>(SNIPPETS[0]?.id ?? 'script');
@@ -250,7 +196,7 @@ export function CodeCard() {
   const active = SNIPPETS.find((s) => s.id === tab) ?? SNIPPETS[0];
 
   function copy() {
-    // Trailing display-only comments (e.g. "// 19 KB gzipped …") must NOT be
+    // Trailing display-only comments (e.g. "// 18 KB gzipped …") must NOT be
     // pasted into the user's site, so we filter `noCopy` lines first AND trim
     // trailing blank lines so the clipboard ends right after the closing tag.
     const copyable = active.lines.filter((l) => !l.noCopy);

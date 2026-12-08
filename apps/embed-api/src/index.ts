@@ -11,7 +11,7 @@
  */
 
 import { Hono } from 'hono';
-import { parseOrigin, matchesAllowlist } from '@open-embed-ui/db';
+import { parseOrigin, matchesAllowlist } from '@openembedui/db';
 
 interface RateLimit {
   limit(opts: { key: string }): Promise<{ success: boolean }>;
@@ -41,9 +41,8 @@ app.use('*', async (c, next) => {
 // allowedOrigins allowlist. A blanket middleware with `origin: '*'`
 // would leak payloads of restricted widgets cross-origin.
 //
-// For widgets with NULL allowedOrigins (unrestricted), we still return
-// `*`. For restricted widgets, we reflect the matched Origin header
-// only if it's in the allowlist.
+// Widgets are default-deny: a widget with a null/empty allowlist matches
+// nothing, so only widgets with at least one configured origin are served.
 //
 // OPTIONS preflight is handled below as a dedicated route.
 //
@@ -88,7 +87,7 @@ app.get('/api/embed/:widgetId', async (c) => {
   }
 
   // Lazy-load to avoid initializing drizzle/libsql at module top-level
-  const { getEmbedPayload } = await import('@open-embed-ui/db');
+  const { getEmbedPayload } = await import('@openembedui/db');
   const result = await getEmbedPayload(widgetId);
 
   if (!result) {
@@ -133,7 +132,7 @@ app.get('/api/embed/:widgetId', async (c) => {
 });
 
 app.get('/', (c) =>
-  c.text('github-embed-ui — widget API. See /api/embed/:widgetId or /widget.js', 200),
+  c.text('openembedui-api — widget API. See /api/embed/:widgetId or /widget.js', 200),
 );
 
 // Everything else (notably /widget.js) falls through to the ASSETS binding
@@ -143,7 +142,7 @@ app.notFound((c) => c.text('Not found', 404));
 
 async function incrementViewCount(widgetId: string) {
   try {
-    const { db, embeds } = await import('@open-embed-ui/db');
+    const { db, embeds } = await import('@openembedui/db');
     const { eq } = await import('drizzle-orm');
     const embed = await db.query.embeds.findFirst({ where: eq(embeds.widgetId, widgetId) });
     if (embed) {

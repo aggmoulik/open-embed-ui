@@ -7,7 +7,7 @@ import type { WidgetOptions } from './types';
 // in layout-map.ts.
 export { bootWithLayout } from './boot';
 
-export { Widget as GitHubWidget } from './Widget';
+export { Widget } from './Widget';
 export type { WidgetOptions, WidgetData, WidgetConfig, WidgetLayout, Contribution } from './types';
 
 /**
@@ -17,7 +17,7 @@ export type { WidgetOptions, WidgetData, WidgetConfig, WidgetLayout, Contributio
 export function mount(selector: string | HTMLElement, options: WidgetOptions): void {
   const target = typeof selector === 'string' ? document.querySelector(selector) : selector;
   if (!target) {
-    console.error(`[Open Embed UI] Target element not found: ${selector}`);
+    console.error(`[openembedui] Target element not found: ${selector}`);
     return;
   }
 
@@ -33,7 +33,7 @@ export function unmount(selector: string | HTMLElement): void {
   if (!target) return;
   const shadow = target.shadowRoot;
   if (shadow) {
-    const container = shadow.getElementById('geu-root');
+    const container = shadow.getElementById('oe-root');
     if (container) render(null, container);
   }
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
-import { Skeleton } from '@open-embed-ui/ui/components/skeleton';
+import { Skeleton } from '@openembedui/ui/components/skeleton';
 import { X } from 'lucide-react';
 import { useWidget, useContributions } from '@/hooks';
 import { WidgetRenderer } from '@/components/widget-preview/widget-renderer';
@@ -76,7 +76,7 @@ export function PreviewModal({
         <div className="border-border bg-muted/30 flex shrink-0 items-center justify-between border-b border-dashed px-4 py-2.5">
           <div className="flex items-center gap-3">
             <span className="text-muted-foreground font-mono text-[10px] tracking-[0.08em] uppercase">
-              // live preview
+              {'// live preview'}
             </span>
             <span className="text-muted-foreground/70 font-mono text-[10px] tracking-[0.08em] uppercase">
               {filteredContributions.length} prs · {config.layout ?? 'grid'} ·{' '}

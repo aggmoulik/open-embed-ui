@@ -3,6 +3,6 @@
  * users who pick a layout at build time.
  */
 import { bootWithLayout } from '../boot';
-import { TimelineLayout } from '@open-embed-ui/widget-components';
+import { TimelineLayout } from '@openembedui/widget-components';
 
 bootWithLayout('timeline', TimelineLayout);

@@ -1,0 +1,39 @@
+name: Feature request
+description: Propose a layout, an install target, or a change in behavior
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of request
+      options:
+        - New layout
+        - Theme / design tokens
+        - Install target (framework, static site, README)
+        - Self-hosting / deployment
+        - Dashboard workflow
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the situation, not the implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints
+      options:
+        - label: This can be implemented without new runtime dependencies in the renderer
+        - label: I am aware the renderer has gzipped bundle budgets (scripts/check-bundle-size.mjs)

@@ -3,6 +3,6 @@
  * users who pick a layout at build time.
  */
 import { bootWithLayout } from '../boot';
-import { ListLayout } from '@open-embed-ui/widget-components';
+import { ListLayout } from '@openembedui/widget-components';
 
 bootWithLayout('list', ListLayout);

@@ -3,6 +3,6 @@
  * users who pick a layout at build time.
  */
 import { bootWithLayout } from '../boot';
-import { GridLayout } from '@open-embed-ui/widget-components';
+import { GridLayout } from '@openembedui/widget-components';
 
 bootWithLayout('grid', GridLayout);
